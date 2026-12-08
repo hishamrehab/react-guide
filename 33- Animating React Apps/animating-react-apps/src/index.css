@@ -184,6 +184,7 @@ main {
   box-shadow: none;
   display: flex;
   align-items: center;
+  transition: color 0.2s ease-out;
 }
 
 #tabs button:hover,
@@ -247,6 +248,7 @@ main {
   border: none;
   color: #7aaafc;
   padding: 0;
+  transition: color 0.2s ease-out;
 }
 
 .challenge-item-actions button:hover {
@@ -274,6 +276,7 @@ main {
   border: none;
   color: #7aaafc;
   padding: 0;
+  transition: color 0.2s ease-out;
 }
 
 .challenge-item-details-icon {
@@ -300,6 +303,7 @@ main {
   color: #fff;
   border: none;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s ease-out;
 }
 
 .new-challenge-actions button:hover,
@@ -335,6 +339,7 @@ main {
   color: #314a77;
   border: none;
   box-shadow: none;
+  transition: color 0.2s ease-out;
 }
 
 .new-challenge-actions button:first-of-type:hover {
