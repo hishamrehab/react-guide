@@ -1,9 +1,9 @@
 import { useContext, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-
 import { ChallengesContext } from '../store/challenges-context.jsx';
 import ChallengeItem from './ChallengeItem.jsx';
 import ChallengeTabs from './ChallengeTabs.jsx';
+
 
 export default function Challenges() {
   const { challenges } = useContext(ChallengesContext);
@@ -45,6 +45,8 @@ export default function Challenges() {
           {displayedChallenges.length > 0 && (
             <motion.ol
               key="list"
+              initial={{ y: -30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
               className="challenge-items"
               exit={{ y: -30, opacity: 0 }}
             >
@@ -60,6 +62,7 @@ export default function Challenges() {
               </AnimatePresence>
             </motion.ol>
           )}
+
           {displayedChallenges.length === 0 && (
             <motion.p
               key="fallback"
