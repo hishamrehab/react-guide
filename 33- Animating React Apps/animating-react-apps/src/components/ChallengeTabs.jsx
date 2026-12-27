@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import Badge from './Badge.jsx';
 
 function Tab({ isSelected, onSelect, badgeCaption, children }) {
@@ -8,9 +9,15 @@ function Tab({ isSelected, onSelect, badgeCaption, children }) {
         onClick={onSelect}
       >
         {children}
-        <Badge caption={badgeCaption}></Badge>
+        <Badge key={badgeCaption} caption={badgeCaption}></Badge>
       </button>
-      {isSelected && <div className="active-tab-indicator" />}
+      {isSelected && (
+        <motion.div
+          layoutId="tab-indicator"
+          className="active-tab-indicator"
+          transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+        />
+      )}
     </li>
   );
 }
@@ -24,7 +31,7 @@ export default function ChallengeTabs({
   return (
     <>
       <menu id="tabs">
-        <Tab
+        <Tab 
           isSelected={selectedType === 'active'}
           onSelect={() => onSelectType('active')}
           badgeCaption={challenges.active.length}

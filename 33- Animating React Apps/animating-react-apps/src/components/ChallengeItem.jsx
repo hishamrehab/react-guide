@@ -1,33 +1,40 @@
-import { useContext } from 'react';
+  import { useContext } from 'react';
+  import { AnimatePresence, motion } from 'framer-motion';
+  import { ChallengesContext } from '../store/challenges-context.jsx';
 
-import { ChallengesContext } from '../store/challenges-context.jsx';
+    export default function ChallengeItem({
+      challenge,
+      onViewDetails,
+      isExpanded,
+    }) {
+    const { updateChallengeStatus } = useContext(ChallengesContext);
 
-export default function ChallengeItem({
-  challenge,
-  onViewDetails,
-  isExpanded,
-}) {
-  const { updateChallengeStatus } = useContext(ChallengesContext);
+    const formattedDate = new Date(challenge.deadline).toLocaleDateString(
+      'en-US',
+      {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        // The date input yields a UTC date; without this it shows a day early west of UTC
+        timeZone: 'UTC',
+      }
+    );
 
-  const formattedDate = new Date(challenge.deadline).toLocaleDateString(
-    'en-US',
-    {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
+    function handleCancel() { 
+      updateChallengeStatus(challenge.id, 'failed');
     }
-  );
 
-  function handleCancel() {
-    updateChallengeStatus(challenge.id, 'failed');
-  }
-
-  function handleComplete() {
-    updateChallengeStatus(challenge.id, 'completed');
-  }
+    function handleComplete() {
+      updateChallengeStatus(challenge.id, 'completed');
+    }
 
   return (
-    <li>
+    <motion.li
+      layout
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ y: -30, opacity: 0 }}
+    >
       <article className="challenge-item">
         <header>
           <img {...challenge.image} />
@@ -46,19 +53,37 @@ export default function ChallengeItem({
           <p>
             <button onClick={onViewDetails}>
               View Details{' '}
-              <span className="challenge-item-details-icon">&#9650;</span>
-            </button>
+              <motion.span 
+               animate={{rotate: isExpanded ? 180 : 0 }}
+               className="challenge-item-details-icon">&#9650;</motion.span>
+            </button> 
           </p>
 
+          <AnimatePresence>
           {isExpanded && (
-            <div>
+            <motion.div 
+            initial={{
+              height: 0 ,
+              opacity: 0
+            }}
+            style={{ overflow: 'hidden' }}
+            animate={{
+              height: 'auto',
+              opacity: 1 
+            }}
+            exit={{
+               height: 0,
+              opacity: 0 
+            }}
+            >
               <p className="challenge-item-description">
                 {challenge.description}
               </p>
-            </div>
+            </motion.div>
           )}
+          </AnimatePresence>
         </div>
       </article>
-    </li>
+    </motion.li>
   );
 }
