@@ -37,3 +37,4 @@ need `npm install && node app.js` run there too.
 | 30 | Next.js |
 | 31 | React Server Components |
 | 32 | React + TypeScript |
+| 33 | Animating React Apps |
